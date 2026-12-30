@@ -144,3 +144,21 @@ function loadSample(name) {
 $("go").onclick = run;
 $("sample1").onclick = () => loadSample("program");
 $("sample2").onclick = () => loadSample("analyst");
+
+// --- "How accurate is this?" reads the numbers saved by accuracy.mjs ---
+fetch("results/accuracy.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((a) => {
+  const percent = (n) => `${Math.round(n * 100)}%`;
+  const { right, wrong, missed } = a.counts;
+  const rest = a.details.map((d) => Math.abs(d.difference)).sort((x, y) => x - y).slice(0, -3); // all but the three largest misses
+  $("accuracy-intro").textContent = `The keyword rules were run on ${a.pairs} made-up job and CV pairs, chosen to include hard cases built to trip keyword rules. These numbers are not typical accuracy.`;
+  $("accuracy-numbers").append(
+    el("li", `Average score difference: ${a.mean_score_difference.toFixed(1)} points out of 10 on all ${a.pairs} pairs, ${(rest.reduce((x, y) => x + y, 0) / rest.length).toFixed(1)} on the ${rest.length} pairs left without the three largest misses.`),
+    el("li", `Provisional precision ${percent(a.precision)}: of ${right + wrong} requirements the rules marked matched, the answer key agreed with ${right}.`),
+    el("li", `Provisional recall ${percent(a.recall)}: of ${right + missed} requirements the answer key marks matched, the rules found ${right}. A partial match does not count as found.`));
+  $("accuracy-rows").append(...a.details.map((d) => el("tr", null, "", [
+    el("th", d.name), el("td", d.reviewed_score.toFixed(1)), el("td", d.rules_score.toFixed(1)),
+    el("td", [d.false_matches.length && `Wrongly matched: ${d.false_matches.join(", ")}`,
+      d.missed_matches.length && `Not found: ${d.missed_matches.join(", ")}`].filter(Boolean).join(". ") || "Requirements all agree"),
+  ])));
+  $("accuracy").hidden = false;
+}).catch(() => {}); // the matcher still works without this section

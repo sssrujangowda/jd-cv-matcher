@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- The browser itself blocks this page from contacting anything except Anthropic. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<!-- The browser itself blocks this page from contacting anything except its own site and Anthropic. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://api.anthropic.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>JD and CV matcher</title>
 <meta name="description" content="Paste a job description and a CV to see how well they match, with evidence.">
@@ -54,7 +54,7 @@ td:nth-child(2),td:nth-child(3){white-space:nowrap}
   </div>
 
   <details>
-    <summary>Optional: use an LLM with your own Anthropic API key</summary>
+    <summary>Optional: use an LLM with your own Anthropic API key (experimental, untested with a live key)</summary>
     <p class="muted">Without a key, everything stays in this page. With a key, the job description and CV are sent to Anthropic, using your account. The key goes only to Anthropic. This page does not save it, and it is gone when you close or reload the tab.</p>
     <label for="key">Anthropic API key</label>
     <input id="key" type="password" autocomplete="off" spellcheck="false">
@@ -74,6 +74,28 @@ td:nth-child(2),td:nth-child(3){white-space:nowrap}
       <thead><tr><th>Requirement</th><th>Priority</th><th>Result</th><th>Evidence from the CV</th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
+  </section>
+
+  <h2>How the score is worked out</h2>
+  <p>Score = 10 × points earned ÷ points possible.</p>
+  <ul>
+    <li>A must-have is worth 2 points, a nice-to-have 1 point.</li>
+    <li>Matched earns all of the points, partial earns half, missing earns none.</li>
+  </ul>
+  <p class="muted">Example: one must-have matched and one nice-to-have missing gives 10 × 2 ÷ 3 = 6.7.</p>
+
+  <section id="accuracy" hidden>
+    <h2>How accurate is this?</h2>
+    <p id="accuracy-intro"></p>
+    <ul id="accuracy-numbers"></ul>
+    <div class="scroll"><table>
+      <thead><tr><th>Pair</th><th>AI-drafted scores, reviewed and kept by me</th><th>Rules score</th><th>Where the rules and answer key differ</th></tr></thead>
+      <tbody id="accuracy-rows"></tbody>
+    </table></div>
+    <p style="margin-top:14px"><strong>What this shows:</strong> three pairs cause about 70% of the score difference. The rules miss skills described in other words, and they trust a bare keyword list or a passing mention.</p>
+    <p>On these pairs, the rules' scores are no closer than giving every CV a 6.5 (2.6 points off on average). Use the evidence table, not the score alone.</p>
+    <p><strong>Precision and recall are provisional.</strong> The requirement answer key is AI-drafted and has not been reviewed by me.</p>
+    <p class="muted">A small test. AI also drafted the pairs and the scores. I reviewed the 12 scores with the drafts in view and kept them all; no recruiter was involved. The rules were not changed after seeing these results, but the "no experience" handling was added just before, and pair 4 tests it. In pair 1, the rules read "Program management" from the job title; the answer key does not list it, so it counts as wrong.</p>
   </section>
 
   <p class="muted" style="margin-top:40px">A guide, not a hiring decision. <a href="https://github.com/sssrujangowda/jd-cv-matcher">Code and README</a></p>

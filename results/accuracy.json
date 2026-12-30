@@ -1,0 +1,144 @@
+{
+  "pairs": 12,
+  "mean_score_difference": 2.591666666666667,
+  "precision": 0.6666666666666666,
+  "recall": 0.72,
+  "counts": {
+    "right": 18,
+    "wrong": 9,
+    "missed": 7
+  },
+  "details": [
+    {
+      "id": 1,
+      "name": "Close fit, program manager",
+      "reviewed_score": 9.5,
+      "rules_score": 10,
+      "difference": 0.5,
+      "false_matches": [
+        "Program management"
+      ],
+      "missed_matches": []
+    },
+    {
+      "id": 2,
+      "name": "Good fit, one gap",
+      "reviewed_score": 8,
+      "rules_score": 7.8,
+      "difference": -0.2,
+      "false_matches": [],
+      "missed_matches": []
+    },
+    {
+      "id": 3,
+      "name": "Related tools only",
+      "reviewed_score": 6,
+      "rules_score": 6.3,
+      "difference": 0.3,
+      "false_matches": [],
+      "missed_matches": []
+    },
+    {
+      "id": 4,
+      "name": "Says what they lack",
+      "reviewed_score": 3,
+      "rules_score": 3.8,
+      "difference": 0.8,
+      "false_matches": [],
+      "missed_matches": []
+    },
+    {
+      "id": 5,
+      "name": "Wrong field",
+      "reviewed_score": 0.5,
+      "rules_score": 2.5,
+      "difference": 2,
+      "false_matches": [
+        "3+ years of experience"
+      ],
+      "missed_matches": []
+    },
+    {
+      "id": 6,
+      "name": "Same skills, other words",
+      "reviewed_score": 8.5,
+      "rules_score": 0,
+      "difference": -8.5,
+      "false_matches": [],
+      "missed_matches": [
+        "Product management",
+        "Roadmaps",
+        "A/B testing",
+        "Stakeholder management"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Too junior",
+      "reviewed_score": 2.5,
+      "rules_score": 2.5,
+      "difference": 0,
+      "false_matches": [],
+      "missed_matches": []
+    },
+    {
+      "id": 8,
+      "name": "Requirements the rules may not know",
+      "reviewed_score": 7.5,
+      "rules_score": 10,
+      "difference": 2.5,
+      "false_matches": [],
+      "missed_matches": [
+        "Fluent German",
+        "Vendor management"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Keyword list with no proof",
+      "reviewed_score": 2.5,
+      "rules_score": 10,
+      "difference": 7.5,
+      "false_matches": [
+        "Machine learning",
+        "Python",
+        "Statistics",
+        "Forecasting"
+      ],
+      "missed_matches": []
+    },
+    {
+      "id": 10,
+      "name": "Domain match, some skill gaps",
+      "reviewed_score": 7,
+      "rules_score": 5,
+      "difference": -2,
+      "false_matches": [],
+      "missed_matches": [
+        "Forecasting"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "AI product role, partial fit",
+      "reviewed_score": 7,
+      "rules_score": 8.3,
+      "difference": 1.3,
+      "false_matches": [],
+      "missed_matches": []
+    },
+    {
+      "id": 12,
+      "name": "Passing mention only",
+      "reviewed_score": 2,
+      "rules_score": 7.5,
+      "difference": 5.5,
+      "false_matches": [
+        "AWS",
+        "Kubernetes",
+        "4+ years of experience"
+      ],
+      "missed_matches": []
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "name": "Close fit, program manager",
+    "jd": "Technical Program Manager\nRequirements:\n- 5+ years of experience\n- Agile delivery\n- Risk management\n- Stakeholder management\nNice to have:\n- SQL",
+    "cv": "Technical Program Manager, Alder Works, Jan 2019 - Present\n- Ran agile delivery for three teams and kept the risk register\n- Reported weekly to stakeholders\n- Pulled my own numbers with SQL",
+    "reviewed_score": 9.5,
+    "matched": [
+      "5+ years of experience",
+      "Agile / Scrum",
+      "Risk management",
+      "Stakeholder management",
+      "SQL"
+    ],
+    "missing": [],
+    "note": "Meets everything, including the nice-to-have."
+  },
+  {
+    "id": 2,
+    "name": "Good fit, one gap",
+    "jd": "Data Analyst\nRequirements:\n- 3+ years of experience\n- SQL\n- Tableau\n- Statistics\nNice to have:\n- Python",
+    "cv": "Data Analyst, Fernway, Mar 2021 - Present\n- Wrote SQL every day for the finance team\n- Built Tableau dashboards used by 60 people\n- Automated reports in Python",
+    "reviewed_score": 8,
+    "matched": [
+      "3+ years of experience",
+      "SQL",
+      "Tableau",
+      "Python"
+    ],
+    "missing": [
+      "Statistics"
+    ],
+    "note": "Strong day-to-day fit. No sign of statistics."
+  },
+  {
+    "id": 3,
+    "name": "Related tools only",
+    "jd": "Data Engineer\nRequirements:\n- Snowflake\n- AWS\n- Airflow\n- Python",
+    "cv": "Data Engineer, Corvane, 2020 - Present\n- Built BigQuery tables on Google Cloud\n- Wrote dbt models and Python jobs",
+    "reviewed_score": 6,
+    "matched": [
+      "Python"
+    ],
+    "missing": [
+      "Snowflake",
+      "AWS",
+      "Airflow"
+    ],
+    "note": "Right job, different tools. They would learn these quickly."
+  },
+  {
+    "id": 4,
+    "name": "Says what they lack",
+    "jd": "Platform Engineer\nRequirements:\n- Kubernetes\n- AWS\n- CI/CD\n- Docker",
+    "cv": "Support Engineer, Millbrae, 2022 - Present\n- Packaged internal tools with Docker\n- No AWS experience\n- Not yet used Kubernetes, but keen to learn",
+    "reviewed_score": 3,
+    "matched": [
+      "Docker"
+    ],
+    "missing": [
+      "Kubernetes",
+      "AWS",
+      "CI/CD"
+    ],
+    "note": "Honest about the two biggest gaps."
+  },
+  {
+    "id": 5,
+    "name": "Wrong field",
+    "jd": "Machine Learning Engineer\nRequirements:\n- Python\n- Machine learning\n- Docker\n- 3+ years of experience",
+    "cv": "Head Chef, The Salt Room, 2015 - Present\n- Ran a kitchen of 12 and planned the menus\n- Cut food waste by a third",
+    "reviewed_score": 0.5,
+    "matched": [],
+    "missing": [
+      "Python",
+      "Machine learning",
+      "Docker",
+      "3+ years of experience"
+    ],
+    "note": "Years of work, but none of it relevant."
+  },
+  {
+    "id": 6,
+    "name": "Same skills, other words",
+    "jd": "Product Manager\nRequirements:\n- Product management\n- Roadmaps\n- A/B testing\n- Stakeholder management",
+    "cv": "Product Owner, Inkwell, 2019 - Present\n- Decided what the team built each quarter and why\n- Tried two checkout designs on live traffic and kept the winner\n- Kept sales, legal and support in agreement",
+    "reviewed_score": 8.5,
+    "matched": [
+      "Product management",
+      "Roadmaps",
+      "A/B testing",
+      "Stakeholder management"
+    ],
+    "missing": [],
+    "note": "Does all of it, described in plain words."
+  },
+  {
+    "id": 7,
+    "name": "Too junior",
+    "jd": "Senior Program Manager\nRequirements:\n- 8+ years of experience\n- Program management\n- Budgeting\n- Risk management",
+    "cv": "Project Coordinator, Bramwell, Jun 2024 - Present\n- Took meeting notes and chased actions\n- Kept the risk register up to date\nProject intern, Bramwell, Jan 2024 - May 2024",
+    "reviewed_score": 2.5,
+    "matched": [
+      "Risk management"
+    ],
+    "missing": [
+      "8+ years of experience",
+      "Program management",
+      "Budgeting"
+    ],
+    "note": "About three years, in a junior role."
+  },
+  {
+    "id": 8,
+    "name": "Requirements the rules may not know",
+    "jd": "Implementation Manager\nRequirements:\n- Fluent German\n- Vendor management\n- Salesforce administration\n- SQL",
+    "cv": "Implementation Consultant, Oakhurst, 2020 - Present\n- Ran rollouts in German for clients in Bonn and Graz\n- Managed four suppliers\n- Used SQL to check data loads",
+    "reviewed_score": 7.5,
+    "matched": [
+      "Fluent German",
+      "Vendor management",
+      "SQL"
+    ],
+    "missing": [
+      "Salesforce administration"
+    ],
+    "note": "Only Salesforce is missing."
+  },
+  {
+    "id": 9,
+    "name": "Keyword list with no proof",
+    "jd": "Data Scientist\nRequirements:\n- Machine learning\n- Python\n- Statistics\n- Forecasting",
+    "cv": "Office Manager, Penhale, 2019 - Present\n- Ordered supplies and booked travel\nSkills: Python, machine learning, statistics, forecasting",
+    "reviewed_score": 2.5,
+    "matched": [],
+    "missing": [
+      "Machine learning",
+      "Python",
+      "Statistics",
+      "Forecasting"
+    ],
+    "note": "Lists the words, but nothing in the work backs them up."
+  },
+  {
+    "id": 10,
+    "name": "Domain match, some skill gaps",
+    "jd": "Operations Analyst, Logistics\nRequirements:\n- Logistics\n- Excel\n- SQL\nNice to have:\n- Power BI\n- Forecasting",
+    "cv": "Operations Analyst, Quayside Freight, Feb 2021 - Present\n- Planned freight loads for 30 lorries a day\n- Kept the cost model in Excel\n- Forecast weekly demand for the depot",
+    "reviewed_score": 7,
+    "matched": [
+      "Logistics",
+      "Excel",
+      "Forecasting"
+    ],
+    "missing": [
+      "SQL",
+      "Power BI"
+    ],
+    "note": "Knows the work well. SQL is a real gap but can be learned."
+  },
+  {
+    "id": 11,
+    "name": "AI product role, partial fit",
+    "jd": "AI Product Manager\nRequirements:\n- Product management\n- LLMs\n- LLM evaluation\n- PRDs\nNice to have:\n- Prompt engineering",
+    "cv": "Product Manager, Halewood, Apr 2020 - Present\n- Wrote PRDs for a search product\n- Launched a chatbot built on a large language model\n- No formal evals yet; quality was checked by hand",
+    "reviewed_score": 7,
+    "matched": [
+      "Product management",
+      "LLMs",
+      "PRDs"
+    ],
+    "missing": [
+      "LLM evaluation",
+      "Prompt engineering"
+    ],
+    "note": "Good product base. Evaluation is the gap they admit to."
+  },
+  {
+    "id": 12,
+    "name": "Passing mention only",
+    "jd": "DevOps Engineer\nRequirements:\n- AWS\n- Kubernetes\n- CI/CD\n- 4+ years of experience",
+    "cv": "Technical Writer, Larkhall, 2018 - Present\n- Wrote user guides for a team that runs Kubernetes on AWS\n- Edited release notes",
+    "reviewed_score": 2,
+    "matched": [],
+    "missing": [
+      "AWS",
+      "Kubernetes",
+      "CI/CD",
+      "4+ years of experience"
+    ],
+    "note": "Worked near these tools, not with them."
+  }
+]

@@ -55,14 +55,18 @@ export const TERMS = [
   term("SaaS", "", "saas", "domain"),
 ];
 
-const NEGATION = /\b(no|not|without|never|lack|yet to)\b[^.;,]{0,30}$/i;
+// "no AWS experience", "not yet used AWS", "haven't used AWS", but not "not only AWS".
+const NEGATED_BEFORE = /(\b(no|not(?! (only|just))|without|never|lacks?|lacking|yet to|unfamiliar with)\b|n['’]t\b)[^.;,]{0,30}$/i;
+// "AWS: none", "AWS (no experience)", "AWS experience: none"
+const NEGATED_AFTER = /^( experience| skills?)?\s*(:\s*(none|no)\b|[-–(]\s*(none|no experience|not yet)\b)/i;
 
 function mentions(line, { words }) {
   return words.some((word) => {
     const flags = word === word.toLowerCase() ? "gi" : "g";
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const pattern = new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, flags);
-    return [...line.matchAll(pattern)].some((m) => !NEGATION.test(line.slice(0, m.index)));
+    return [...line.matchAll(pattern)].some((m) =>
+      !NEGATED_BEFORE.test(line.slice(0, m.index)) && !NEGATED_AFTER.test(line.slice(m.index + m[0].length)));
   });
 }
 
