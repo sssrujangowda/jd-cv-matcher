@@ -146,7 +146,9 @@ $("sample1").onclick = () => loadSample("program");
 $("sample2").onclick = () => loadSample("analyst");
 
 // --- "How accurate is this?" reads the numbers saved by accuracy.mjs ---
-fetch("results/accuracy.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((a) => {
+// Try once more after a second, in case the connection dropped.
+const loadAccuracy = () => fetch("results/accuracy.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+loadAccuracy().catch(() => new Promise((done) => setTimeout(done, 1000)).then(loadAccuracy)).then((a) => {
   const percent = (n) => `${Math.round(n * 100)}%`;
   const { right, wrong, missed } = a.counts;
   const rest = a.details.map((d) => Math.abs(d.difference)).sort((x, y) => x - y).slice(0, -3); // all but the three largest misses
@@ -161,4 +163,7 @@ fetch("results/accuracy.json").then((r) => (r.ok ? r.json() : Promise.reject()))
       d.missed_matches.length && `Not found: ${d.missed_matches.join(", ")}`].filter(Boolean).join(". ") || "Requirements all agree"),
   ])));
   $("accuracy").hidden = false;
-}).catch(() => {}); // the matcher still works without this section
+}).catch((error) => { // the matcher still works without this section
+  console.error(error);
+  $("accuracy-error").hidden = false;
+});
