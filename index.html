@@ -40,10 +40,15 @@ td{overflow-wrap:anywhere}
 td:nth-child(2),td:nth-child(3){white-space:nowrap}
 .matched{color:var(--good);font-weight:600}.partial{color:var(--warn);font-weight:600}.missing{color:var(--bad);font-weight:600}
 @media (max-width:760px){.two{grid-template-columns:1fr}textarea{height:180px}}
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.35s}
+}
 </style>
 </head>
 <body>
 <main>
+  <p><a href="https://sssrujangowda.github.io/#demos">← Srujan's portfolio</a></p>
   <h1>JD and CV matcher</h1>
   <p>Paste a job description and a CV. Each requirement is checked against the CV, with the line that proves it, and the gaps are listed.</p>
   <button id="sample1">Try sample: program manager</button><button id="sample2">Try sample: data analyst</button>
